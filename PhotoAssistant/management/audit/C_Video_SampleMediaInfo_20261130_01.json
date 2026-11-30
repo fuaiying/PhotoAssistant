@@ -1,0 +1,20 @@
+{
+  "source": "Teacher QtVideoPlayer example samples/demo.mp4",
+  "method": "Read MP4 moov track metadata without decoding",
+  "file_bytes": 1007454,
+  "tracks": [
+    {
+      "handler": "vide",
+      "sample_entry": "avc1",
+      "width": 640,
+      "height": 360,
+      "duration_seconds": 12.0
+    },
+    {
+      "handler": "soun",
+      "sample_entry": "mp4a",
+      "duration_seconds": 12.023219954648527
+    }
+  ],
+  "limitations": "Audio-track presence does not prove audible content or successful sound playback; not a licensing statement; board untested"
+}

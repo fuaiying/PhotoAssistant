@@ -2,40 +2,43 @@
 #define VIDEOPLAYER_H
 
 #include <QObject>
+#include <QPointer>
+#include <QString>
 
 class QMediaPlayer;
 class QVideoWidget;
 class QWidget;
-class QString;
 
-// =============================================================================
-// VideoPlayer —— Qt5 媒体后端封装（C 负责）
-// 职责：QMediaPlayer/QVideoWidget 资源由本类持有，对外暴露播放/暂停/停止。
-// 边界：只服务视频页，不操作其他模块；坏视频报错后仍能播放正常视频（验收点）。
-// 调用方式：VideoPage 持有一个 VideoPlayer，把 QVideoWidget 嵌入自己的布局。
-// 依赖：Qt5 multimedia + multimediawidgets（见 video.pri）。
-// =============================================================================
-
+// C 的媒体后端。播放器按每次加载创建，停止/销毁时卸载媒体并断开输出。
 class VideoPlayer : public QObject
 {
     Q_OBJECT
-
 public:
     explicit VideoPlayer(QWidget *videoOutput, QObject *parent = nullptr);
     ~VideoPlayer();
 
-    // 加载并播放本地文件；文件不存在/损坏返回 false 并发 errorOccurred
+    // true 仅表示请求被接受；实际解码错误由异步 errorOccurred 报告。
     bool playFile(const QString &absolutePath);
+    void resume();
     void pause();
     void stop();
-    void setVolume(int value);   // 0..100
+    void setVolume(int value);
 
 signals:
-    void errorOccurred(const QString &message);   // 坏视频提示，UI 弹窗不闪退
+    void errorOccurred(const QString &message);
     void playbackStateChanged(int state);
+    void mediaStatusChanged(int status);
+    void positionChanged(qint64 position);
+    void durationChanged(qint64 duration);
 
 private:
+    void destroyBackend();
+    void reportError(const QString &message);
+    QPointer<QVideoWidget> m_output;
     QMediaPlayer *m_player;
+    int m_volume;
+    quint64 m_generation;
+    bool m_errorReported;
 };
 
-#endif // VIDEOPLAYER_H
+#endif

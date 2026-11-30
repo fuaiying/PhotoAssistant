@@ -1,0 +1,89 @@
+成员 C 视频模块阶段报告
+日期：2026-11-30
+状态：Windows 独立 Demo 核心流程、正式资源布局、异常恢复与音量配置更新已完成本阶段验证；团队集成、RK3288 实板及真实触摸仍待执行。
+
+1. 模块范围与接口
+成员 C 负责视频页、媒体后端和独立 Demo。
+使用 Qt 5.12 兼容 API、Qt Widgets、C++11 和既有 qmake/pri 结构。
+沿用 BasePage 的 onPageEnter()、onPageLeave()、applySettings(const AppSettings&) 和
+navigationRequested(PageId)，音量读取 AppSettings::volume，资源使用 ResourcePaths。
+没有修改 common 公共接口、A 的主窗口或 B/D 模块。
+
+2. 当前文件
+src/video/videoplayer.h / videoplayer.cpp：本地媒体加载、暂停/继续、停止、状态与错误转发。
+src/video/videopage.h / videopage.cpp：标准按钮、文件选择、可见错误、状态/时间、页面生命周期。
+tests/harness/video_demo.cpp：保留启动 qInfo，加入独立离页/重入及 0..100% 测试音量入口；音量入口调用现有 applySettings，不持久化配置。
+src/video/video.pri 和 tests/harness/video_demo.pro 使用原有依赖，无需等待其他业务页面。
+
+3. 实现方式
+每次加载创建新的 QMediaPlayer，将输出连接到 QVideoWidget。
+加载函数返回值仅表示请求受理，实际状态与失败由 Qt 的异步信号驱动。
+文件不存在、无法读取、空文件或解码失败时显示可见错误，页面仍可重新选择文件。
+使用代次标识忽略旧媒体回调；后端错误清理在信号调用栈退出后执行。
+停止会停止、卸载媒体、断开输出并销毁后端；再次播放重新加载已选择文件。
+离页同步销毁 VideoPlayer 和实际后端；重新进入保留文件选择但不自动播放。
+业务源码未硬编码开发机资源绝对路径；用户选择得到的运行时绝对路径传给媒体库。
+
+4. 已有验证与证据范围
+环境：Windows，Qt Creator 9.0，Qt 5.12.8，MinGW 7.3 64-bit。
+分支：feature/c-video。
+V1 独立构建：用户编译正常退出，已有构建截图。
+正常播放：用户确认成功，视频画面与播放状态截图、录屏已归档。
+暂停：截图显示已暂停、继续播放按钮及 00:08 / 00:12；用户反馈符合预期。
+继续：原始日志包含两组 state 2 -> state 1；用户明确确认从原暂停位置继续。
+停止与重播：截图显示已停止及 00:00 / 00:00，日志支持主动中断后正常重新加载。
+坏视频与恢复：刻意构造非空假 MP4；出现错误后，在同次启动中两次换回正常文件并播放结束。
+缺失资源与恢复：用户使用空 assets 根目录，出现“资源不存在: videos/demo.mp4”；同次启动中通过文件选择加载正式样例，恢复画面并播放结束。
+证据：evidence/Video/C_Video_DesktopMissingResource_20261130_01.png；evidence/Video/C_Video_DesktopMissingRecovery_20261130_01.png；management/audit/C_Video_DesktopMissingRecovery_20261130_01.log。
+离页与重入：日志可核对两轮 backend destroyed / player released / leave / enter / play。
+三份上传日志内容相同，按同一份累计日志处理，不计为三次独立测试。
+不可读文件与恢复：17:33:23 启动中，正式样例被独占占用时显示无法读取提示；随后同次启动重试成功播放并结束。
+证据：evidence/Video/C_Video_DesktopUnreadable_20261130_01.png；evidence/Video/C_Video_DesktopUnreadableRecovery_20261130_01.png；management/audit/C_Video_DesktopUnreadableRecovery_20261130_01.log。
+本次仅覆盖独占占用导致的读失败，不声称覆盖所有权限或磁盘故障。
+声音：用户后续明确反馈样例有声，返回后声音停止。
+音量变更：用户明确反馈“0% 静音、恢复 70% 重新有声音”。先前两个音量截图均暂停在 00:08 / 00:12。后续累计日志中，21:13:10 启动的 Demo 在 Playing 状态期间调为 0%，随后仍可继续、结束和重播；70% 的变更发生在暂停或播放结束后，再启动正常播放。
+本阶段 C12 按桌面独立 Demo 的配置更新、播放中静音及恢复音量后可播放记为通过；不声称日志证明同一次连续播放中立即从 0% 恢复至 70%。声音结论依据用户明确反馈。
+补充证据：evidence/Video/C_Video_DesktopVolumeChange_20261130_01.mp4；management/audit/C_Video_DesktopVolumeChange_20261130_01.log；evidence/Video/C_Video_DesktopVolumeChange_20261130_01.json。
+先前四张原图及用户反馈已归档；后续追加原始录屏、用户粘贴的完整运行输出及真实构建检查截图。粘贴日志按转录保存并说明换行/聊天转义规范化，未将截图冒充原始文本日志。
+用户音量反馈记录：management/audit/C_Video_VolumeUserFeedback_20261130_01.txt。
+源码核对：实际 video_demo.cpp 与音量测试候选文件内容一致（仅换行格式不同）。
+构建补证：21:13:09 至 21:13:10 的 make Debug 检查正常退出，显示 Nothing to be done，说明本次是产物已更新的增量检查，不声称完整重新编译。证据：evidence/Video/C_Video_VolumeDemoBuild_20261130_01.png。
+用户反馈转录：management/audit/C_Video_UserFeedback_20261130_01.txt。
+助手未独立逐帧或监听录屏；录像原件、哈希及核对限制保存在证据索引和配套 JSON。
+完整记录见 tests/records/C_video.tsv 与 evidence/Video/C_Video_evidence_index.tsv。
+
+5. 实际问题及处理经过
+初次加载正常样例时，Qt DirectShow doRender 返回 0x80040266，UI 给出播放错误。
+用户确认同一文件可被默认播放器播放。
+核对官方资料后，建议配置 LAV Filters 的 x64 分离器和音视频解码组件。
+用户提供 LAV Filters 0.83 组件选择截图，随后复测成功显示正常样例。
+这是安装配置前后的实际复测记录，不声称已经定位每个具体过滤器的内部连接或覆盖所有格式。
+刻意坏文件测试中的 0x80004005 与 InvalidMedia 属于该异常用例的实际失败输出，
+随后正常文件恢复日志保留，不能与正常素材最初播放失败混为同一个结论。
+
+6. 素材
+正式 assets/videos/demo.mp4 来自老师提供的 QtVideoPlayer 示例 samples/demo.mp4；副本已就位，SHA-256 与原始文件一致。
+来源、元数据、原始哈希、许可待确认项及测试状态见 assets/videos/sources.txt。
+正式资源布局与“示例视频”按钮已完成 Windows 桌面验证：用户设置运行时 assets 根目录，加载正式副本并自然播放结束，00:12 / 00:12。
+证据：evidence/Video/C_Video_DesktopSampleButton_20261130_01.png；management/audit/C_Video_DesktopAssets_20261130_01.log。
+该结果仅代表桌面资源路径和样例按钮，不代替板端部署验证。
+
+7. 尚待工作
+保留已通过的桌面正式 assets 与示例按钮证据；板端部署后仍需复核资源根目录。
+保留已完成的独立 Demo 音量测试材料；与 A/D 集成时验证真实设置广播和持久化。当前不把独立模拟设置入口当作集成设置页验证。
+缺失资源、独占占用读取失败及恢复已通过；17:33:23 启动日志确认运行参数已恢复为正式 assets 根目录。
+与 A/D/E 集成后复核导航、配置广播和资源布局。
+在 RK3288 Linux 上核对 Qt/GStreamer、实际解码、控制、错误恢复和离页资源释放。
+在真实触摸屏上操作并保留开发板身份与触摸证据。
+核对素材授权范围，整理最终提交资料与待测项。
+
+8. 本阶段实际工作方式
+用户作为成员 C，按指导手动应用补丁、在 Qt Creator 编译运行、执行测试并提交截图/日志。
+助手准备候选补丁、提供步骤、核对接口和证据、归档及维护记录；未控制用户的 Qt Creator，
+未代用户执行本轮业务源码应用、编译、软件安装、提交、推送或 PR。
+本报告不记录其他成员未提供的贡献、讨论意见或测试结论。
+
+9. 提交状态
+当前属于工作区开发与证据整理阶段，尚未按本次任务执行提交、推送或创建 PR。
+提交前复核成员分支和暂存内容，只纳入 C 的授权改动与真实证据。
+排除构建目录、对象文件、目标程序、.pro.user、本机配置和凭据，保留必要真实测试日志。

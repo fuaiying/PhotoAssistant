@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-30",
+  "recording": "C_Video_DesktopVolumeChange_20261130_01.mp4",
+  "source_name": "PixPin_2026-11-30_21-19-56.mp4",
+  "bytes": 1984087,
+  "sha256": "8c7d06ce308dcb06e00e157d430fd94e6b1fbf33ddd8543052f60caa43782f27",
+  "recording_duration_seconds": 24.834,
+  "build_screenshot": "C_Video_VolumeDemoBuild_20261130_01.png",
+  "image_dimensions": [
+    1280,
+    1528
+  ],
+  "review": "Original recording copied byte-for-byte; SHA-256 and MP4 box structure/mvhd duration checked. No independent frame/motion/audio review performed. Volume behavior based on user confirmation, screenshots and supplied cumulative text log.",
+  "log_analysis": {
+    "test_start": "21:13:10",
+    "during_playback_volume_zero": true,
+    "volume_seventy_then_new_playback": true,
+    "single_uninterrupted_zero_to_seventy_while_playing": "Not established by this text log; seventy changes shown while paused or after EndOfMedia.",
+    "audible_result": "User explicitly confirms zero mute and seventy sound restored.",
+    "build": "21:13:09-21:13:10 make exited normally; Nothing to be done indicates up-to-date incremental check, not full recompilation."
+  }
+}

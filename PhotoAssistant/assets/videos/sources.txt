@@ -1,0 +1,37 @@
+成员 C 视频素材来源记录
+更新：2026-11-30
+
+目标资源文件：demo.mp4
+目标相对资源 key：videos/demo.mp4
+目标布局：<assets 根目录>/videos/demo.mp4
+当前状态：正式 demo.mp4 已就位，副本哈希与原始样例一致；“示例视频”按钮已完成 Windows 桌面验证（2026-11-30）。
+
+来源：课程老师提供的“QtVideoPlayer（试验7）源码.zip”中的 samples/demo.mp4。
+本地原始资料：课程工作目录 References/QtVideoPlayer/samples/demo.mp4。
+来源依据：用户提供的教师群文件及已下载、解压的 QtVideoPlayer 示例资料。
+许可证与公开分发授权范围：目前未提供明确许可条款，待向老师或素材负责人核对。
+当前使用情况：本课程本地开发与测试；尚未执行本次提交、推送或公开分发。
+
+原始文件字节数：1007454
+原始文件 SHA-256：0cb45cda387952a6e7caf5755aa54e29c2f55c548c3d82874213156407057237
+容器：MP4
+视频轨 sample entry：avc1（AVC/H.264）
+视频尺寸：640 × 360
+视频轨时长：12.000 秒
+音频轨 sample entry：mp4a（具体音频配置待更完整的媒体信息工具核对）
+音频轨时长：约 12.023 秒
+元数据方法：读取原始 MP4 的 moov/trak 信息，详见 management/audit/C_Video_SampleMediaInfo_20261130_01.json。
+
+Windows 桌面测试：
+  Qt 5.12.8 / MinGW 7.3 64-bit；用户通过“选择视频”加载原始样例并确认能播放。
+  暂停、继续、停止、错误恢复及离页重入已有截图和原始文本日志。
+  用户确认样例有声音，返回离页后声音停止。
+  最初 DirectShow 0x80040266 失败记录与 LAV 配置后成功复测证据均保留。
+  以 tests/records/C_video.tsv 和 evidence/Video/C_Video_evidence_index.tsv 为准。
+正式 assets 副本及“示例视频”按钮测试：通过（Windows 桌面）。用户配置运行时 assets 根目录后，17:12:25 启动的 Demo 加载 videos/demo.mp4，正常播放至结束；日志状态 2 -> 6 -> 7、state 1 -> 0，截图显示 00:12 / 00:12。
+证据：evidence/Video/C_Video_DesktopSampleButton_20261130_01.png；management/audit/C_Video_DesktopAssets_20261130_01.log。
+RK3288 实板解码：未执行。
+真实触摸：未执行。
+
+2026-11-30 文件核对：本目录 demo.mp4 为 1007454 字节，SHA-256 与上述原始文件一致。
+若后续重新编码或更换素材，另记实际来源、参数、哈希和测试结果，保留原始记录。

@@ -1,0 +1,14 @@
+15:27:14: Starting D:\Qt\Builds\PhotoAssistant-video-debug\debug\video_demo.exe...
+[C][video_demo] startup, Qt: 5.12.8
+[C][VideoPage] volume 70
+[C][VideoPage] onPageEnter; ready, no automatic playback
+[C][VideoPlayer] load D:/Course02/References/QtVideoPlayer/samples/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+DirectShowPlayerService::doRender: Unresolved error code 0x80040266 ()
+[C][VideoPlayer] backend error 1 ""
+[C][VideoPlayer] 播放失败，请检查视频格式和媒体后端。
+[C][VideoPage] 播放失败，请检查视频格式和媒体后端。
+[C][VideoPlayer] media status 8
+[C][VideoPlayer] state 0
+[C][VideoPlayer] backend destroyed; media unloaded; output detached

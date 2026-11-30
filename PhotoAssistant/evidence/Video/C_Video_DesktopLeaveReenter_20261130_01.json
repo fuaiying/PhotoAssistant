@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "files": [
+    {
+      "file": "C_Video_DesktopStopped_20261130_01.png",
+      "bytes": 31646,
+      "sha256": "89bf43895650f56e5072344481a0092e2ae562efe05ce7447e349f6bc21883e7",
+      "source_name": "codex-clipboard-94cf13b9-4c2a-42cb-bc60-bf5fefeca531.png"
+    },
+    {
+      "file": "C_Video_DesktopLeave_20261130_01.png",
+      "bytes": 28677,
+      "sha256": "6386b51399b92fb3f326c3c97ad6d0b70250f85cde2aab3a137c9098326de6e9",
+      "source_name": "codex-clipboard-db53ad50-904a-490b-9671-506e51d40120.png"
+    },
+    {
+      "file": "C_Video_DesktopReenteredPlaying_20261130_01.png",
+      "bytes": 136996,
+      "sha256": "1f8f406797959b63314cb75c9b30356f1b5b410c519e7a6b6c33405674944ee5",
+      "source_name": "codex-clipboard-6bb9c463-0789-4556-b98e-9193d0fe3c00.png"
+    },
+    {
+      "file": "C_Video_DesktopLeaveReenter_20261130_01.mp4",
+      "bytes": 2446440,
+      "sha256": "54950dc1e8bda405762ab4dfbe4c39a816d53c31d3b372a4739e13d736533cad",
+      "source_name": "PixPin_2026-11-30_16-30-59.mp4"
+    },
+    {
+      "file": "../../management/audit/C_Video_DesktopLeaveReenter_20261130_01.log",
+      "bytes": 6128,
+      "sha256": "e7198324abc32a25f2bf418cb0f277d39ffa6e7aae0b06592a4838699b02c63b",
+      "source_name": "7e3e548f-c65a-4e02-9cd2-dd660467f7a1/已粘贴的文本.txt"
+    },
+    {
+      "file": "../../management/audit/C_Video_DesktopLeaveReenter_20261130_02.log",
+      "bytes": 6128,
+      "sha256": "e7198324abc32a25f2bf418cb0f277d39ffa6e7aae0b06592a4838699b02c63b",
+      "source_name": "21e1f0a2-5956-4bfe-a9f8-1bccc5e7e170/已粘贴的文本.txt"
+    },
+    {
+      "file": "../../management/audit/C_Video_DesktopLeaveReenter_20261130_03.log",
+      "bytes": 6128,
+      "sha256": "e7198324abc32a25f2bf418cb0f277d39ffa6e7aae0b06592a4838699b02c63b",
+      "source_name": "d01f9483-f1c6-4041-af41-b5b6c43c2783/已粘贴的文本.txt"
+    }
+  ],
+  "recording_duration_seconds": 28.417,
+  "unique_log_hashes": 1,
+  "verified_lifecycle_cycles_in_canonical_log": 2,
+  "recording_review": "MP4 container and integrity checked; no independent frame/motion/audio review",
+  "pending": "Stop/reset and subsequent reload now supported; supplied lifecycle logs show two complete release/reenter cycles, not three; three uploaded logs have identical content; third cycle, audible residual sound and resumed-position continuity still need confirmation; board/touch tests not executed"
+}

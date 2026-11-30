@@ -1,0 +1,4 @@
+# Preserve original evidence bytes so indexed SHA-256 hashes survive checkout.
+# Text diffs remain enabled; only automatic end-of-line conversion is disabled.
+PhotoAssistant/evidence/Video/** -text
+PhotoAssistant/management/audit/** -text
