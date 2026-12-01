@@ -1,0 +1,30 @@
+2026-12-01 板端播放控制、返回离页和重新进入记录
+来源：用户在聊天中提供的 tail -n 180 run_07_pulse_demo.log。以下为明确事件摘录和范围核对，不是直接拉取的完整原始终端文件。
+配套录屏原件：evidence/Video/C_Video_BoardControlsLeaveReenter_20261201_01.mp4；未独立逐帧或音频审阅。
+同一 PID1350 已由前次 /proc 环境核对为 pulsesink，连接 unix:/run/user/1001/pulse/native。
+
+本次所贴记录包含先前样例播放至片尾，以及多次后续样例 load；可见多组 state2 -> state1 暂停/继续状态。
+80/90 音量设置记录来自先前累计日志，不能重复算作本轮真实音量听感验证。
+多段非片尾 backend destroyed 后又重新 load，仅凭这些事件不能唯一认定是手动停止或切换文件。
+
+明确的一轮离页/重入事件摘录：
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPage] player released
+[C][VideoPage] onPageLeave complete; active player is null
+[C][VideoPage] onPageEnter; ready, no automatic playback
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1350]: h264d_api: is_avcC=1
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+
+范围：明确记录1轮媒体后端销毁、媒体卸载、输出分离、页面播放器释放并置空，随后重新进入且可以再次 load 到 BufferedMedia6。
+尾部最后一次 backend destroy 后未提供第二个 player released/onPageLeave/onPageEnter 完整序列，不能记为第2轮离页通过。
+日志 ready/no automatic playback 文案是代码状态说明，实际重入后等待时是否不自动播放仍需用户观察或画面证据。
+暂停/继续位置连续性、手动停止后的UI归零待用户确认；板端真实音频停止仍待板端输出设备试听。不得以PC端TigerVNC无声代替声音验证。
+真实触摸和A/D/E集成仍未执行。本次无业务源码或系统配置改动。

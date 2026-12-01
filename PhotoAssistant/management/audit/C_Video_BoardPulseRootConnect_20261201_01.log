@@ -1,0 +1,22 @@
+2026-12-01 root PulseAudio 连接与新 Demo 实例核对
+来源：用户在聊天中粘贴的输出。以下为明确字段与事件摘要，不是完整原始终端日志；认证 Cookie 字段不收录。
+
+root 通过每进程 PULSE_SERVER=unix:/run/user/1001/pulse/native、PULSE_COOKIE=/home/cdut/.config/pulse/cookie 查询 pactl info：
+Server String: unix:/run/user/1001/pulse/native
+User Name: cdut
+Server Name: pulseaudio
+Server Version: 13.99.1
+Default Sink: alsa_output.platform-rt5640-sound.stereo-fallback
+echo $? -> 0
+结论：root 客户端可连接已有 cdut PulseAudio；不是 Demo 实际有声播放证据。
+
+启动前 ps 显示：1225 20:28 video_demo
+用户随后启动 run_07_pulse_demo.log 对应新后台进程，作业输出 [2] 1350。
+启动后 ps 显示：1225 20:46 video_demo；1350 00:05 video_demo。
+run_07 日志仅有：Qt5.12.8 startup、volume70、onPageEnter ready no automatic playback、原有 EGL DRI2/XCB 警告。
+所贴 run_07 日志没有 VideoPlayer load 或媒体状态事件。
+新 PID1350 的实际环境变量尚未核对；旧 PID1225 此前已确认 fakesink。
+
+下一步由用户核对并定向清理旧 fakesink 实例，核对剩余实例 pulsesink/PULSE_SERVER，然后在唯一 Demo 窗口点击示例视频并保留 run_07 日志及画面。
+定向终止旧实例仅用于诊断清理，不能作为 onPageLeave 资源释放通过证据。
+真实声音、硬件输出连接、板端音量及离页测试仍待用户反馈。

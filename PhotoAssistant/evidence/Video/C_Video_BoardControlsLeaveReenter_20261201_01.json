@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "source": "C:\\Users\\33293\\AppData\\Local\\PixPin\\Temp\\PixPin_2026-12-01_20-36-33.mp4",
+  "recording": "C_Video_BoardControlsLeaveReenter_20261201_01.mp4",
+  "bytes": 3731645,
+  "sha256": "ea922401f35fa279bc7909a757fcc792e16e5511c0c6387712ca9dff65d31e86",
+  "duration_seconds": 42.5,
+  "review": "Original bytes preserved; MP4 top-level and moov box boundaries and mvhd duration checked. No independent decoding of frames or listening to audio performed.",
+  "scope": "Recording submitted with PID1350 pulsesink board playback/control/leave log. Log proves one complete onPageLeave/player release/onPageEnter/load/BufferedMedia cycle. Exact button timing, pause position and stop UI need user feedback or reviewed visual evidence.",
+  "pending": [
+    "actual board speaker/headphone sound",
+    "pause position continuity and stop position reset user confirmation",
+    "second complete leave/reenter cycle",
+    "board error/recovery",
+    "physical touch",
+    "main application integration"
+  ]
+}

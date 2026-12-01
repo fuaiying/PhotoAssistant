@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "files": [
+    {
+      "file": "C_Video_DesktopPlaying_20261130_01.png",
+      "source_name": "codex-clipboard-df499b00-53a9-4220-b5fb-44cad2c80f80.png",
+      "bytes": 384960,
+      "sha256": "b680eda86ba4bb5cc1967082befe1cf03f9098173708dcc7bee6b07617c82b6d"
+    },
+    {
+      "file": "C_Video_DesktopPlaying_20261130_01.mp4",
+      "source_name": "PixPin_2026-11-30_16-02-41.mp4",
+      "bytes": 1181038,
+      "sha256": "87330eb0858f3f356617fea741f8e93e1fa7b4469bb8abd0d0bb2e354d9814c2"
+    }
+  ],
+  "picture_dimensions": [
+    2560,
+    1530
+  ],
+  "recording_duration_seconds": 8.917,
+  "recording_review": "MP4 container and integrity checked; frame/motion/audio review not performed; user reports successful playback",
+  "pending": "Desktop sample now displays video and user reports successful continuous playback; submitted recording preserved but not frame-decoded by assistant; pause/resume/stop, intentional bad-video recovery, leave/reenter, board decode and physical touch still require testing; full successful-run text log pending"
+}

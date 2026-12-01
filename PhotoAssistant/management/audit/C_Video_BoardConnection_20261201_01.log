@@ -1,0 +1,11 @@
+用户粘贴的 Windows PowerShell 检测输出转录
+日期：2026-12-01
+聊天转义与换行已规范化；非助手运行结果。
+
+(base) PS C:\Users\33293> $adbExe = 'D:\Course02\Tools\RK3288_USB_tools\bin\adb.exe'
+(base) PS C:\Users\33293> & $adbExe devices -l
+List of devices attached
+
+结论：本次 ADB 列表未显示设备，尚不能进入板端验证。
+未确定原因：供电/启动状态、数据接口与线缆、Windows USB 驱动识别、板端 adbd 服务等均尚待核对。
+未进行驱动安装、刷机、板端命令、构建或播放测试。

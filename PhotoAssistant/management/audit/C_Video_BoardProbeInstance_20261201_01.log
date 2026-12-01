@@ -1,0 +1,13 @@
+无声诊断实例核对（2026-12-01，用户文本摘录转录）
+用户提供 run_04_audio_probe.log：两组 Qt startup / volume70 / onPageEnter，均带 EGL/XCB 警告，随后各有 player released / onPageLeave / DEMO_EXIT=0；所提供片段没有 VideoPlayer load。
+板端 sha256sum：
+0cb45cda387952a6e7caf5755aa54e29c2f55c548c3d82874213156407057237  ../PhotoAssistant/assets/videos/demo.mp4
+当前进程列表：
+PID 1059，ELAPSED 48:42，COMMAND video_demo。
+用户执行针对每个 video_demo 的 /proc/PID/environ 筛选，只回显 PID=1059，没有 QT_GSTREAMER_PLAYBIN_AUDIOSINK 行。
+
+核对：部署文件字节与已登记原始样例哈希一致。新 probe 实例已退出，当前旧实例未显示 fakesink 环境设置。
+因此不能将上一张同类错误截图当作已证实的 fakesink 对照失败。
+下一步拟按已核对 PID 精确结束旧测试实例，再验证唯一新实例的环境后点击样例。
+结束旧进程属于排查清理，不计为 onPageLeave 正常资源释放测试。
+记录是用户输出的明确摘录，非完整终端原件；未由助手操作设备。

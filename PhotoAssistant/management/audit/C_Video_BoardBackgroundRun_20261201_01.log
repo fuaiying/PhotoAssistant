@@ -1,0 +1,20 @@
+用户提供的板端后台运行检查转录（2026-12-01）
+聊天转义和换行规范化，非助手执行。后台启动命令在用户终端可见片段中被水平截断，不补造完整命令。
+启动位置：/root/C_Video_BoardDemo_20261201_01/build_retry01
+后台启动回显：[1] 1058
+
+ps -C video_demo -o user,pid,stat,etime,pcpu,comm
+USER       PID STAT     ELAPSED %CPU COMMAND
+root      1059 Sl         00:08  9.0 video_demo
+
+tail -n 40 run_03.log
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[C][video_demo] startup, Qt: 5.12.8
+[C][VideoPage] volume 70
+[C][VideoPage] onPageEnter; ready, no automatic playback
+libEGL warning: DRI2: failed to authenticate
+qt.qpa.xcb: QXcbConnection: XCB error: 148 (Unknown), sequence: 184, resource id: 0, major code: 140 (Unknown), minor code: 20
+
+核对：后台检查时程序仍存活，PID 1059，已运行 8 秒，状态 Sl。
+没有 DEMO_EXIT 行，也未提供实际桌面窗口/播放图；不根据警告推断窗口正常或已崩溃。
+媒体尚无 load/解码状态证据；当前仅确认程序初始化及存活。

@@ -1,0 +1,24 @@
+# Qt Creator per-machine project settings and index cache
+*.pro.user
+*.pro.user.*
+*.qmlproject.user*
+.qtc_clangd/
+
+# Out-of-source build directories
+build-*/
+build/
+
+# qmake-generated files and compiler output
+debug/
+release/
+.qmake.stash
+Makefile
+Makefile.*
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+*.o
+*.obj
+*.exe
+
+# Keep real test logs, screenshots, recordings and sample media trackable.

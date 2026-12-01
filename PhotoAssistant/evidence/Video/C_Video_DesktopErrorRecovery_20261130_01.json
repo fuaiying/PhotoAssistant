@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "screenshot": "C_Video_DesktopBadVideo_20261130_01.png",
+  "recording": "C_Video_DesktopErrorRecovery_20261130_01.mp4",
+  "recording_duration_seconds": 24.25,
+  "log": "management/audit/C_Video_DesktopErrorRecovery_20261130_01.log",
+  "source_note": "Screenshot and recording original bytes retained; pasted log normalized only for chat formatting; no frame review of recording",
+  "pending": "Intentional bad-media error and two valid-media recoveries evidenced by screenshot/text log; pause/resume state transitions logged; explicit Stop-button reset/restart, resume position continuity, leave/reenter, board decode and physical touch still require verification; recording archived without frame review"
+}

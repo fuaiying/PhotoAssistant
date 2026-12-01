@@ -1,0 +1,12 @@
+用户粘贴的 Windows PowerShell ADB 检测输出转录
+日期：2026-12-01
+聊天转义与换行已规范化；非助手运行结果。
+
+(base) PS C:\Users\33293> $adbExe = 'D:\Course02\Tools\RK3288_USB_tools\bin\adb.exe'
+(base) PS C:\Users\33293> & $adbExe devices -l
+List of devices attached
+c3d9b8674f4b94f6       device product:occam model:Nexus_4 device:mako transport_id:1
+
+用户反馈：好了，接下来呢。
+核对结果：ADB 列出在线设备；尚未通过系统与设备树确认 RK3288 身份。
+板端环境、Qt、解码和输入测试尚未执行。

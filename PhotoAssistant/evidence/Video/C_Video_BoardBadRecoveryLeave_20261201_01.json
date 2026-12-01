@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-01",
+  "source_recording": "C:\\Users\\33293\\AppData\\Local\\PixPin\\Temp\\PixPin_2026-12-01_20-47-40.mp4",
+  "recording": "C_Video_BoardBadRecoveryLeave_20261201_01.mp4",
+  "bytes": 1821464,
+  "sha256": "5ff2eb293b3c8dae891ee68ec1e240e433afa11ec5f2a0f77437247743e2b6ec",
+  "duration_seconds": 18.625,
+  "screenshot": "C_Video_BoardBadVideo_20261201_01.png",
+  "screenshot_dimensions": [
+    2028,
+    1128
+  ],
+  "original_log": "C_Video_BoardBadRecoveryLeave_20261201_01.log",
+  "complete_leave_reenter_cycles_in_cumulative_log": 2,
+  "new_complete_cycles_since_prior_log": 1,
+  "review": "Screenshot visually inspected from user attachment: TigerVNC shows deliberately invalid MP4 path, visible playback error and retry guidance, time00:00/00:00, volume90%. Original image/recording/log bytes copied unchanged; image verified and MP4 structure/duration checked. Recording frames/audio not independently decoded.",
+  "scope": "Bad-file InvalidMedia/error followed by good sample BufferedMedia in same PID1350 log; cumulative total two complete leave/player-release/reenter/load/BufferedMedia cycles. Last playback reaches EndOfMedia.",
+  "pending": [
+    "pause position continuity user confirmation",
+    "manual stop reset user confirmation",
+    "reentry does not auto-play visual waiting confirmation",
+    "actual board sound and volume effect",
+    "physical touch",
+    "A/D/E integration"
+  ]
+}

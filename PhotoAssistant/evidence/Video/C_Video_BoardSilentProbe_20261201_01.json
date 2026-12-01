@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-01",
+  "source_name": "PixPin_2026-12-01_20-03-14.mp4",
+  "recording": "C_Video_BoardSilentProbe_20261201_01.mp4",
+  "bytes": 735883,
+  "sha256": "7efcf33d5ed5d784864743f3710a4604a669057b5b46765482cd32145ba28e4d",
+  "duration_seconds": 5.5,
+  "review": "Original recording preserved byte-for-byte; MP4 box structure and mvhd duration checked. Current available tools did not decode frames or independently listen to audio.",
+  "evidence_scope": "User process probe confirms one new video_demo PID1225 with fakesink audio environment. Supplied run_05 tail only shows initialization; no VideoPlayer load or playback status provided. Continuous image/time progression not yet established."
+}

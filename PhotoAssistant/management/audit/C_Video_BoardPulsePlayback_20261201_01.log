@@ -1,0 +1,45 @@
+来源：2026-12-01 用户在聊天中粘贴的 run_07_pulse_demo.log 尾部内容。
+以下按提供内容转录，不是直接从板端拉取的完整原始文件；未补造时间戳或事件。
+
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[C][video_demo] startup, Qt: 5.12.8
+[C][VideoPage] volume 70
+[C][VideoPage] onPageEnter; ready, no automatic playback
+libEGL warning: DRI2: failed to authenticate
+qt.qpa.xcb: QXcbConnection: XCB error: 148 (Unknown), sequence: 184, resource id: 0, major code: 140 (Unknown), minor code: 20
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_rt: NOT found ion allocator
+mpp[1350]: mpp_rt: found drm allocator
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1350]: h264d_api: is_avcC=1
+[C][VideoPlayer] media status 6
+[C][VideoPage] volume 80
+[C][video_demo] applied test volume 80
+[C][VideoPage] volume 90
+[C][video_demo] applied test volume 90
+[C][VideoPlayer] media status 7
+[C][VideoPlayer] state 0
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1350]: h264d_api: is_avcC=1
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] state 2
+[C][VideoPlayer] state 1
+[C][VideoPlayer] state 2
+
+核对范围：此前原附件已核对同一 PID1350 为 pulsesink 和显式桌面 PulseAudio 服务。
+这次首次 load 经 MPP H264 进入 BufferedMedia6，随后 EndOfMedia7 -> Stopped0；第二次 load 进入6后 Playing1 -> Paused2 -> Playing1 -> Paused2。
+所贴片段无此前 ALSA/OpenAL 设备准备错误；既有 EGL/XCB 警告仍在，不宣称其来源已修复。
+音量80/90只有 applySettings 记录，不能作为实际响度效果证据。
+用户此前报告画面正常；其无声观察仅来自电脑扬声器，板端真实听感未测。
+本次自然片尾不是手动停止证据，重载时 backend destroyed 不是 onPageLeave 证据；暂停位置保持与继续位置还需用户确认。
+下一步补手动停止、从头重播、返回离页释放、重入不自动播放及重播的实板流程证据；真实声音、触摸、主程序集成仍待测。

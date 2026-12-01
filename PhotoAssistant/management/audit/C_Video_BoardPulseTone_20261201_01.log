@@ -1,0 +1,19 @@
+2026-12-01 PulseAudio 插件与测试音诊断
+来源：用户聊天粘贴输出的明确摘录与说明；不是完整原始板端日志文件。
+此前无声 PID1225 媒体日志继续出现 status6 -> status7 -> state0，不新增真实音频结论。
+
+gst-inspect-1.0 pulsesink > pulse_plugin_check.log 2>&1
+用户 echo $? 输出：0
+插件：PulseAudio Audio Sink；Rank primary + 10 (266)
+Filename: /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/libgstpulseaudio.so
+Version: 1.16.2；Source module: gst-plugins-good
+
+由助手提供的两条查询 get-sink-mute / get-sink-volume 均返回：No valid command specified.
+记录为板上 pactl 命令兼容性问题，不作为声卡故障；改用 pactl list sinks 查询。
+
+用户执行桌面用户 cdut 的 audiotestsrc num-buffers=100 volume=0.05 -> audioconvert -> audioresample -> pulsesink 短测试音命令，追加输出到 run_06_pulse_tone.log。
+用户捕获并输出：AUDIO_TEST_EXIT=0
+用户 tail -n 40 run_06_pulse_tone.log 无输出。
+该结果表示所示命令正常返回且所贴日志尾无错误，不证明已经听到声音。
+硬件输出连接、实际听感待用户反馈。Demo 此时仍为 fakesink 模式，不可记作有声 Demo 播放通过。
+下一步：pactl list sinks 查询静音/音量；核对已有 PulseAudio cookie 文件路径（只列元数据，不显示内容），为独立 Demo 连接现有桌面音频服务做准备。

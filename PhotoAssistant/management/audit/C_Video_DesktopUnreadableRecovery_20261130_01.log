@@ -1,0 +1,30 @@
+17:12:25: Starting D:\Qt\Builds\PhotoAssistant-video-debug\debug\video_demo.exe --assets-dir "D:\Course02\PhotoAssistant\PhotoAssistant\assets"...
+[C][video_demo] startup, Qt: 5.12.8
+[C][VideoPage] volume 70
+[C][VideoPage] onPageEnter; ready, no automatic playback
+[C][VideoPlayer] load D:/Course02/PhotoAssistant/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] media status 7
+[C][VideoPlayer] state 0
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPage] player released
+[C][VideoPage] onPageLeave complete; active player is null
+17:23:35: D:\Qt\Builds\PhotoAssistant-video-debug\debug\video_demo.exe 退出，退出代码: 0
+ {1 ?} {2?}
+
+17:33:23: Starting D:\Qt\Builds\PhotoAssistant-video-debug\debug\video_demo.exe --assets-dir "D:\Course02\PhotoAssistant\PhotoAssistant\assets"...
+[C][video_demo] startup, Qt: 5.12.8
+[C][VideoPage] volume 70
+[C][VideoPage] onPageEnter; ready, no automatic playback
+[C][VideoPlayer] 无法读取视频：demo.mp4
+另一个程序正在使用此文件，进程无法访问。
+[C][VideoPage] 无法读取视频：demo.mp4
+另一个程序正在使用此文件，进程无法访问。
+[C][VideoPlayer] load D:/Course02/PhotoAssistant/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] media status 7
+[C][VideoPlayer] state 0
