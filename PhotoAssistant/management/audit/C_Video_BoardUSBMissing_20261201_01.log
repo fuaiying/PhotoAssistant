@@ -1,0 +1,16 @@
+ADB 持续未枚举设备排查记录（用户消息摘录转录，非完整终端原件）
+采集日期：2026-12-01
+来源：用户自行执行 Windows PowerShell 后提供的文本；聊天转义和换行已规范化。
+
+用户执行 adb start-server 后，18:43:42、18:43:45、18:43:48、18:43:51、18:43:54
+五次 adb devices -l 均只有 List of devices attached，没有设备条目。
+Get-CimInstance Win32_Process -Filter "Name='adb.exe'" 返回：
+ProcessId 37288，ExecutablePath D:\Course02\Tools\RK3288_USB_tools\bin\adb.exe。
+针对序列号 c3d9b8674f4b94f6 读取 run_02.log、video_demo 进程和 /proc/uptime 均报 device not found。
+用户明确反馈：电源灯没灭。
+
+观察范围：当前快照下仅看到上述 adb.exe 进程，主机客户端/服务可运行，目标持续未被 ADB 枚举。
+电源灯常亮不证明板端 OS/USB/adbd 正常；尚未确定根因。
+下一步：Windows 当前 USB 枚举、设备管理器及接线/独立供电方式核对。
+显式 XAUTHORITY 启动尝试是否完成、是否出现窗口均未知，不将断连归因于视频程序或图形驱动。
+此前板端构建成功记录仍有效，当前媒体运行/触摸结果未通过。

@@ -1,0 +1,22 @@
+用户粘贴的板端 X11 会话检查转录
+日期：2026-12-01；聊天换行与转义已规范化，非助手执行。
+
+(base) PS C:\Users\33293> & $adbExe -s c3d9b8674f4b94f6 shell
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+root@localhost:/# ps -C Xorg,X,Xwayland -o user,pid,args
+USER       PID COMMAND
+root       532 /usr/lib/xorg/Xorg -core :0 -seat seat0 -auth /var/run/lightdm/ro
+root@localhost:/# ps -C xfce4-session,xfdesktop -o user,pid,comm
+USER       PID COMMAND
+cdut       657 xfce4-session
+cdut       895 xfdesktop
+<ightdm/root/:0 /var/run/lightdm/root/:0 2>/dev/null
+-rw------- 1 cdut cdut 167 Nov 17 21:10 /home/cdut/.Xauthority
+-rw------- 1 root root  66 Nov 17 21:10 /run/lightdm/root/:0
+-rw------- 1 root root  66 Nov 17 21:10 /var/run/lightdm/root/:0
+root@localhost:/#
+
+核对：Xorg 在 :0，桌面会话用户为 cdut，用户授权文件存在。
+Xorg 参数在所贴输出中被截断，不据此补造完整命令；以上仅文件信息，没有授权文件内容。
+下一步拟在单次 Demo 启动环境中指定 DISPLAY 和 XAUTHORITY，结果待用户实测。

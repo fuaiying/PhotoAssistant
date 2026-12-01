@@ -1,0 +1,12 @@
+2026-12-01 用户反馈与 PulseAudio 实例证据核对
+用户本次反馈原文：画面正常，没有声音
+本文件是聊天反馈与附件核对摘要，不是板端原始日志。附件原始字节另存 C_Video_BoardPulseInstance_20261201_01.log，哈希已核对。
+
+附件可确认：旧 fakesink PID1225 已由用户定向终止，随后 ps 只剩 PID1350。
+剩余实例环境输出：PULSE_SERVER=unix:/run/user/1001/pulse/native；QT_GSTREAMER_PLAYBIN_AUDIOSINK=pulsesink。
+但附件最后的 run_07_pulse_demo.log 仅含 Qt 启动、音量70、onPageEnter 及既有 EGL/XCB 警告，未出现 load 或媒体状态。
+因此将“画面正常、没有声音”记录为用户观察，尚不能用本次附件核对该观察发生时 PID1350 的媒体流、实际音频流状态或片尾。
+不否定此前 fakesink 画面与片尾已通过的结果，也不宣称有声 Demo 已通过。
+用户未说明实际声音监听位置及硬件连接；现有步骤只确认 TigerVNC 图像投屏，未建立板端音频传到电脑的通路。
+下一步先确认声音监听位置，并在唯一 Demo 主动播放期间查询 cdut 的 pactl list sink-inputs 及 run_07 日志，查看是否存在 PID1350 对应流、是否静音或音量为零。
+不修改系统混音器，不再次提高已有100%的设备输出音量，不改业务代码。

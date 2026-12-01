@@ -1,0 +1,20 @@
+用户粘贴的显式 X11 授权启动进展转录（2026-12-01）
+来源：用户自行在板端终端运行并提供输出；聊天换行已规范化。
+本记录摘录最新启动与 ADB 状态，先前会话查询另存 BoardX11Session 日志。
+启动目录：/root/C_Video_BoardDemo_20261201_01/build_retry01。
+启动命令在原粘贴终端中有截断，不补造该行；上下文为此前带授权的 run_02.log 启动步骤。
+
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[C][video_demo] startup, Qt: 5.12.8
+[C][VideoPage] volume 70
+[C][VideoPage] onPageEnter; ready, no automatic playback
+libEGL warning: DRI2: failed to authenticate
+qt.qpa.xcb: QXcbConnection: XCB error: 148 (Unknown), sequence: 184, resource id: 0, major code: 140 (Unknown), minor code: 20
+
+用户随后提供 adb devices -l 输出：
+List of devices attached
+c3d9b8674f4b94f6       device product:occam model:Nexus_4 device:mako transport_id:2
+
+结论范围：QApplication 已完成到可进入 Demo 主函数和页面初始化的阶段，之前 No protocol specified 并未出现在本次所贴的新启动片段。
+图形加速警告存在，但没有提供进程状态、退出码或桌面画面，不能认定已正常显示或已崩溃。
+没有 VideoPlayer load/媒体状态证据，尚未开始确认实际视频解码。

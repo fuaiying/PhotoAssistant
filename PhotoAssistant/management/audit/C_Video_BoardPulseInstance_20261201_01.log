@@ -1,0 +1,112 @@
+<ioconvert ! audioresample ! pulsesink >> run_06_pulse_tone.log 2>&1
+audio_test_rc=$?
+printf 'AUDIO_TEST_EXIT=%s\n' "$audio_test_rc"
+tail -n 40 run_06_pulse_tone.log
+<ardDemo_20261201_01/build_retry01# audio_test_rc=$?
+<y01# printf 'AUDIO_TEST_EXIT=%s\n' "$audio_test_rc"
+AUDIO_TEST_EXIT=0
+<_01/build_retry01# tail -n 40 run_06_pulse_tone.log
+<-- env XDG_RUNTIME_DIR=/run/user/1001 pactl list sinks
+Sink #0
+        State: SUSPENDED
+        Name: alsa_output.platform-rt5640-sound.stereo-fallback
+        Description: Built-in Audio Stereo
+        Driver: module-alsa-card.c
+        Sample Specification: s16le 2ch 44100Hz
+        Channel Map: front-left,front-right
+        Owner Module: 7
+        Mute: no
+        Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+                balance 0.00
+        Base Volume: 184706 / 282% / 27.00 dB
+        Monitor Source: alsa_output.platform-rt5640-sound.stereo-fallback.monitor
+        Latency: 0 usec, configured 0 usec
+        Flags: HARDWARE HW_VOLUME_CTRL DECIBEL_VOLUME LATENCY
+        Properties:
+                alsa.resolution_bits = "16"
+                device.api = "alsa"
+                device.class = "sound"
+                alsa.class = "generic"
+                alsa.subclass = "generic-mix"
+                alsa.name = ""
+                alsa.id = "ff890000.i2s-rt5640-aif1 rt5640-aif1-0"
+                alsa.subdevice = "0"
+                alsa.subdevice_name = "subdevice #0"
+                alsa.device = "0"
+                alsa.card = "0"
+                alsa.card_name = "rockchip,rt5640-codec"
+                alsa.long_card_name = "rockchip,rt5640-codec"
+                device.bus_path = "platform-rt5640-sound"
+                sysfs.path = "/devices/platform/rt5640-sound/sound/card0"
+                device.form_factor = "internal"
+                device.string = "hw:0"
+                device.buffering.buffer_size = "17632"
+                device.buffering.fragment_size = "4408"
+                device.access_mode = "mmap"
+                device.profile.name = "stereo-fallback"
+                device.profile.description = "Stereo"
+                device.description = "Built-in Audio Stereo"
+                module-udev-detect.discovered = "1"
+                device.icon_name = "audio-card"
+        Ports:
+                analog-output-speaker: Speakers (priority: 10000)
+        Active Port: analog-output-speaker
+        Formats:
+                pcm
+<onfig/pulse/cookie /home/cdut/.pulse-cookie 2>/dev/null
+-rw------- 1 cdut cdut 256 Nov 16 20:21 /home/cdut/.config/pulse/cookie
+<SE_COOKIE=/home/cdut/.config/pulse/cookie pactl info
+$?Server String: unix:/run/user/1001/pulse/native
+Library Protocol Version: 33
+Server Protocol Version: 33
+Is Local: yes
+Client Index: 13
+Tile Size: 65496
+User Name: cdut
+Host Name: localhost.localdomain
+Server Name: pulseaudio
+Server Version: 13.99.1
+Default Sample Specification: s16le 2ch 44100Hz
+Default Channel Map: front-left,front-right
+Default Sink: alsa_output.platform-rt5640-sound.stereo-fallback
+Default Source: alsa_input.platform-rt5640-sound.stereo-fallback
+Cookie: bb7c:d3a2
+root@localhost:/root/C_Video_BoardDemo_20261201_01/build_retry01# echo $?
+0
+<ardDemo_20261201_01/build_retry01# ps -C video_demo -o pid,etime,comm
+  PID     ELAPSED COMMAND
+ 1225       20:28 video_demo
+<try01# cd /root/C_Video_BoardDemo_20261201_01/build_retry01
+<nt/assets >> run_07_pulse_demo.log 2>&1 < /dev/null &
+[2] 1350
+<ardDemo_20261201_01/build_retry01# ps -C video_demo -o pid,etime,comm
+il -n 80 run_07_pulse_demo.log  PID     ELAPSED COMMAND
+ 1225       20:46 video_demo
+ 1350       00:05 video_demo
+<_01/build_retry01# tail -n 80 run_07_pulse_demo.log
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[C][video_demo] startup, Qt: 5.12.8
+[C][VideoPage] volume 70
+[C][VideoPage] onPageEnter; ready, no automatic playback
+libEGL warning: DRI2: failed to authenticate
+qt.qpa.xcb: QXcbConnection: XCB error: 148 (Unknown), sequence: 184, resource id: 0, major code: 140 (Unknown), minor code: 20
+<# if [ "$(cat /proc/1225/comm 2>/dev/null)" = "video_demo" ]; then
+<proc/1225/environ | grep -qx 'QT_GSTREAMER_PLAYBIN_AUDIOSINK=fakesink'; then_PLAYBIN
+ >         kill -TERM 1225
+>     fi
+> fi
+<Demo_20261201_01/build_retry01# ps -C video_demo -o pid,etime,comm
+  PID     ELAPSED COMMAND
+ 1350       02:21 video_demo
+[1]-  Terminated              nohup env DISPLAY=:0 XAUTHORITY=/home/cdut/.Xauthority QT_QPA_PLATFORM=xcb QT_GSTREAMER_PLAYBIN_AUDIOSINK=fakesink ./video_demo --assets-dir ../PhotoAssistant/assets >> run_05_audio_probe.log 2>&1 < /dev/null
+<rep -E '^(QT_GSTREAMER_PLAYBIN_AUDIOSINK|PULSE_SERVER)='
+PULSE_SERVER=unix:/run/user/1001/pulse/native
+QT_GSTREAMER_PLAYBIN_AUDIOSINK=pulsesink
+<o_BoardDemo_20261201_01/build_retry01# tail -n 100 run_07_pulse_demo.log
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[C][video_demo] startup, Qt: 5.12.8
+[C][VideoPage] volume 70
+[C][VideoPage] onPageEnter; ready, no automatic playback
+libEGL warning: DRI2: failed to authenticate
+qt.qpa.xcb: QXcbConnection: XCB error: 148 (Unknown), sequence: 184, resource id: 0, major code: 140 (Unknown), minor code: 20
+root@localhost:/root/C_Video_BoardDemo_20261201_01/build_retry01#

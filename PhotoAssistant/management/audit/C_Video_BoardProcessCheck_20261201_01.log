@@ -1,0 +1,10 @@
+用户粘贴的进程检查转录（2026-12-01）
+聊天转义与换行规范化，非助手执行。
+
+(base) PS C:\Users\33293> & $adbExe -s c3d9b8674f4b94f6 shell "ps -C video_demo -o user,pid,stat,etime,pcpu,comm"
+USER       PID STAT     ELAPSED %CPU COMMAND
+(base) PS C:\Users\33293>
+
+核对：当前没有 video_demo 进程条目；没有获得前次应用退出码。
+不能仅凭前次 EGL/XCB 警告认定具体退出原因，也不能排除会话中断。
+下一步拟使用独立后台运行并记录退出码；尚未由助手或用户反馈验证。

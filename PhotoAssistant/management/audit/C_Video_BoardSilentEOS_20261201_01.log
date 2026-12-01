@@ -1,0 +1,16 @@
+临时 fakesink 音频输出后媒体管线运行结果（2026-12-01）
+依据用户粘贴的 run_05_audio_probe.log，以下为明确事件摘要，不是完整原始终端文件。
+前一份实例检查已确认 PID1225 环境含 QT_GSTREAMER_PLAYBIN_AUDIOSINK=fakesink。
+
+样例：/root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+用户本次补充日志共三段 load，均显示：
+media status 2 -> state 1 -> MPP H264 初始化 640x360 -> media status 6 -> media status 7 -> state 0。
+第一、第二段之后各有 backend destroyed; media unloaded; output detached，再加载下一次。
+MPP 输出保留 NOT found ion allocator / found drm allocator 和 H264 avcC 信息。
+初始化片段仍有 EGL DRI2/XCB 警告；本次提供的媒体事件段没有 OpenAL/ALSA Unable to prepare device 错误。
+
+核对范围：临时无声模式下媒体管线可三次运行至 EndOfMedia。
+这支持原正常样例故障与真实音频设备准备有关，不证明全部图形或音频问题已解决。
+连续画面/时间推进仍需用户视觉反馈；当前未独立逐帧审阅录屏。
+无声 fakesink 不证明声音、音量、正常音频设备路由或完整板端验收通过。
+backend destroy 事件发生在重载之间，不当作 onPageLeave 测试通过。

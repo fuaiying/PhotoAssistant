@@ -1,0 +1,111 @@
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[C][video_demo] startup, Qt: 5.12.8
+[C][VideoPage] volume 70
+[C][VideoPage] onPageEnter; ready, no automatic playback
+libEGL warning: DRI2: failed to authenticate
+qt.qpa.xcb: QXcbConnection: XCB error: 148 (Unknown), sequence: 184, resource id: 0, major code: 140 (Unknown), minor code: 20
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_rt: NOT found ion allocator
+mpp[1350]: mpp_rt: found drm allocator
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1350]: h264d_api: is_avcC=1
+[C][VideoPlayer] media status 6
+[C][VideoPage] volume 80
+[C][video_demo] applied test volume 80
+[C][VideoPage] volume 90
+[C][video_demo] applied test volume 90
+[C][VideoPlayer] media status 7
+[C][VideoPlayer] state 0
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1350]: h264d_api: is_avcC=1
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] state 2
+[C][VideoPlayer] state 1
+[C][VideoPlayer] state 2
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1350]: h264d_api: is_avcC=1
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] state 2
+[C][VideoPlayer] state 1
+[C][VideoPlayer] state 2
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: h264d_api: is_avcC=1
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] state 2
+[C][VideoPlayer] state 1
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1350]: h264d_api: is_avcC=1
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPage] player released
+[C][VideoPage] onPageLeave complete; active player is null
+[C][VideoPage] onPageEnter; ready, no automatic playback
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1350]: h264d_api: is_avcC=1
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/testdata/bad_video_20261201_01.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+[C][VideoPlayer] media status 8
+[C][VideoPlayer] 视频损坏或当前系统不支持其格式。
+[C][VideoPage] 视频损坏或当前系统不支持其格式。
+[C][VideoPlayer] state 0
+[C][VideoPlayer] backend error 1 "Could not determine type of stream."
+Error: "Could not determine type of stream."
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1350]: h264d_api: is_avcC=1
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+[C][VideoPage] player released
+[C][VideoPage] onPageLeave complete; active player is null
+[C][VideoPage] onPageEnter; ready, no automatic playback
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1350]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1350]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1350]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1350]: h264d_api: is_avcC=1
+[C][VideoPlayer] media status 6
+[C][VideoPlayer] media status 7
+[C][VideoPlayer] state 0

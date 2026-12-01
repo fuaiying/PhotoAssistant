@@ -1,0 +1,38 @@
+用户粘贴的板端身份检查输出转录
+日期：2026-12-01
+来源：用户通过 ADB 指定 c3d9b8674f4b94f6 进入 shell 后的输出。
+聊天转义和换行已规范化；保留输入/回显交错片段，非助手执行。
+
+(base) PS C:\Users\33293> & $adbExe -s c3d9b8674f4b94f6 shell
+root@localhost:/# uname -a
+at /etc/os-release
+cat /proc/device-tree/model
+echo
+tr '\000' '\n' < /proc/device-tree/cLinux localhost.localdomain 4.4.189 #1 SMP Sat May 9 07:00:56 UTC 2026 armv7l armv7l armv7l GNU/Linux
+root@localhost:/# cat /etc/os-release
+ble
+whoaNAME="Ubuntu"
+VERSION="20.04.3 LTS (Focal Fossa)"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu 20.04.3 LTS"
+VERSION_ID="20.04"
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+VERSION_CODENAME=focal
+UBUNTU_CODENAME=focal
+miroot@localhost:/# cat /proc/device-tree/model
+cat: /proc/device-tree/model: No such file or directory
+root@localhost:/# echo
+
+root@localhost:/# tr '\000' '\n' < /proc/device-tree/compatible
+rockchip,pro3288-act8846
+rockchip,rk3288
+root@localhost:/# whoami
+root
+root@localhost:/#
+
+核对：本次输出支持 RK3288、Ubuntu 20.04.3、armv7l、Linux 4.4.189，当前 shell 用户为 root。
+Qt、构建、显示服务、视频解码及输入操作未由本次输出验证。

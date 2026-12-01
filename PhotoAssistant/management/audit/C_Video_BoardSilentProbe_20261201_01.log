@@ -1,0 +1,19 @@
+无声对照新实例检查（2026-12-01，用户消息摘录转录）
+旧进程 PID1059 已按 comm 检查后由用户发送 TERM；之后 ps 只有表头。
+用户启动新的 nohup 实例，回显 [1]1225。
+新进程：PID1225，ELAPSED00:08，COMMAND video_demo。
+进程环境核对：
+PID=1225
+QT_GSTREAMER_PLAYBIN_AUDIOSINK=fakesink
+用户提供 run_05_audio_probe.log 片段：
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[C][video_demo] startup, Qt: 5.12.8
+[C][VideoPage] volume 70
+[C][VideoPage] onPageEnter; ready, no automatic playback
+libEGL warning: DRI2: failed to authenticate
+qt.qpa.xcb: QXcbConnection: XCB error: 148 (Unknown), sequence: 184, resource id: 0, major code: 140 (Unknown), minor code: 20
+
+用户同时提供录屏，原件已归档。所贴日志片段还没有媒体 load 或播放状态；不能由该片段确认播放结果。
+前述 TERM 为诊断进程清理，不计入正常 onPageLeave 测试。
+本次明确核对了 fakesink 环境条件，真实音频仍未解决，不能以无声对照认定音量测试通过。
+本记录是用户文本的明确摘录，不冒充完整终端原件。

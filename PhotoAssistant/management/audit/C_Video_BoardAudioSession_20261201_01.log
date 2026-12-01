@@ -1,0 +1,25 @@
+2026-12-01 板端音频环境核对
+来源：用户在聊天中粘贴的 aplay/id/ps/pactl 输出；以下为明确字段摘录与分析，不是完整原始终端文件。认证 Cookie 字段不收录。
+
+aplay -l:
+card 0: rockchiprt5640c [rockchip,rt5640-codec], device 0: ff890000.i2s-rt5640-aif1 rt5640-aif1-0 []
+Subdevices: 1/1
+Subdevice #0: subdevice #0
+
+id cdut: uid=1001(cdut) gid=1001(cdut) groups=1001(cdut),27(sudo)
+ps -C pulseaudio,pipewire: cdut 621 pulseaudio
+pactl 查询方式：runuser -u cdut -- env XDG_RUNTIME_DIR=/run/user/$(id -u cdut) pactl ...
+Server String: /run/user/1001/pulse/native
+User Name: cdut
+Server Name: pulseaudio
+Server Version: 13.99.1
+Default Sample Specification: s16le 2ch 44100Hz
+Default Sink: alsa_output.platform-rt5640-sound.stereo-fallback
+pactl list short sinks:
+0 alsa_output.platform-rt5640-sound.stereo-fallback module-alsa-card.c s16le 2ch 44100Hz SUSPENDED
+
+结论范围：系统列出 RT5640 播放声卡，桌面用户 cdut 的 PulseAudio 可通过本地 socket 查询；不代表实际声音已播放，也不能单凭 SUSPENDED 判定设备损坏。
+此前默认 root Demo 的 OpenAL/ALSA 设备准备错误仍保留；fakesink 无声画面通过，不替代真实音频结果。
+下一步由用户检查 GStreamer pulsesink 插件、静音/音量状态，并在桌面用户身份下执行短时低音量测试音；尚未执行，不修改全局音频配置。
+输出硬件连接方式待用户补充。真实声音、音量控制、离页停止声音及触摸仍待测。
+参考：https://gstreamer.freedesktop.org/documentation/pulseaudio/pulsesink.html

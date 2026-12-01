@@ -1,0 +1,30 @@
+2026-12-01 PulseAudio 输出设备与认证文件核对
+来源：用户在聊天中粘贴的 pactl list sinks / ls -l 输出。以下为明确字段摘录和诊断范围，不是完整原始终端日志。
+
+Sink #0
+State: SUSPENDED
+Name: alsa_output.platform-rt5640-sound.stereo-fallback
+Description: Built-in Audio Stereo
+Driver: module-alsa-card.c
+Sample Specification: s16le 2ch 44100Hz
+Mute: no
+Volume: front-left: 65536 / 100% / 0.00 dB, front-right: 65536 / 100% / 0.00 dB
+balance 0.00
+Base Volume: 184706 / 282% / 27.00 dB
+alsa.card_name: rockchip,rt5640-codec
+device.string: hw:0
+device.profile.name: stereo-fallback
+Ports: analog-output-speaker: Speakers (priority: 10000)
+Active Port: analog-output-speaker
+Formats: pcm
+
+认证文件仅列元数据，未读取或归档其内容：
+-rw------- 1 cdut cdut 256 Nov 16 20:21 /home/cdut/.config/pulse/cookie
+未列出 /home/cdut/.pulse-cookie；该路径查询错误被用户命令重定向，不能仅据此断言其他文件不存在。
+
+核对范围：查询时输出未静音，左右声道100%，活动端口是 Speakers。不能仅凭端口名断言接有实际扬声器。
+此前桌面用户短测试音返回0，用户尚未说明是否听见或具体硬件连接。
+下一步由用户先核对 root 客户端连接现有 cdut PulseAudio 服务，再正常关闭旧 fakesink 窗口、以每进程 pulsesink 环境启动新 Demo。
+上述有声 Demo 切换尚未执行，不宣称真实声音恢复，也不修改全局配置或认证文件。
+参考：https://wiki.freedesktop.org/Software/PulseAudio/FAQ/
+参考：https://gstreamer.freedesktop.org/documentation/pulseaudio/pulsesink.html

@@ -1,0 +1,70 @@
+(base) PS C:\Users\33293>
+(base) PS C:\Users\33293> & $adbExe devices -l
+List of devices attached
+c3d9b8674f4b94f6       device product:occam model:Nexus_4 device:mako transport_id:2
+
+(base) PS C:\Users\33293> & $adbExe -s c3d9b8674f4b94f6 shell "tail -n 60 /root/C_Video_BoardDemo_20261201_01/build/build.log"
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122069 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122069 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122069 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122069 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122068 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122068 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122068 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122068 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122068 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122068 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122068 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122068 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122067 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122067 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122067 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122067 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122067 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122067 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122067 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122066 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122066 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122066 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122066 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122066 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122066 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122066 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122065 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122065 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122065 s in the future
+/usr/lib/qt5/bin/qmake -o Makefile ../PhotoAssistant/tests/harness/video_demo.pro
+make: Warning: File '../PhotoAssistant/tests/harness/video_demo.pro' has modification time 1122065 s in the future
+(base) PS C:\Users\33293> & $adbExe -s c3d9b8674f4b94f6 shell "ps -C make,g++,cc1plus,collect2,ld,as -o pid,ppid,stat,etime,pcpu,comm"
+  PID  PPID STAT     ELAPSED %CPU COMMAND
+(base) PS C:\Users\33293> & $adbExe -s c3d9b8674f4b94f6 shell "ls -lh /root/C_Video_BoardDemo_20261201_01/build/video_demo"
+ls: cannot access '/root/C_Video_BoardDemo_20261201_01/build/video_demo': No such file or directory
+(base) PS C:\Users\33293>

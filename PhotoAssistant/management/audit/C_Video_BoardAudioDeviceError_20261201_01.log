@@ -1,0 +1,29 @@
+板端正常样例播放失败排查（用户运行日志摘录转录）
+采集日期：2026-12-01；聊天转义及换行规范化，非完整原始日志文件。
+用户贴出的两次正常样例尝试均出现以下关键事件：
+[C][VideoPlayer] load /root/C_Video_BoardDemo_20261201_01/PhotoAssistant/assets/videos/demo.mp4
+[C][VideoPlayer] media status 2
+[C][VideoPlayer] state 1
+mpp[1059]: mpp_rt: NOT found ion allocator
+mpp[1059]: mpp_rt: found drm allocator
+mpp[1059]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[1059]: mpp_buf_slot: set frame info: w  640 h  360 hor  640 ver  368
+mpp[1059]: mpp_dec: setting default w  640 h  360 h_str  640 v_str  368
+mpp[1059]: h264d_api: is_avcC=1
+AL lib: (EE) ALCplaybackAlsa_reset: snd_pcm_hw_params(self->pcmHandle, hp) failed: File descriptor in bad state
+[C][VideoPlayer] media status 8
+[C][VideoPlayer] 视频损坏或当前系统不支持其格式。
+[C][VideoPage] 视频损坏或当前系统不支持其格式。
+[C][VideoPlayer] state 0
+[C][VideoPlayer] backend error 1 "Unable to prepare device."
+Error: "Unable to prepare device."
+[C][VideoPlayer] backend destroyed; media unloaded; output detached
+第二次尝试另有 JACK server not running / cannot connect to server 的消息，随后重现同样的 ALSA 准备失败。
+
+核对：MPP 已初始化并解析到 640x360 H.264 参数，但不能据此认定完整视频帧已成功显示。
+直接失败线索为音频设备准备，当前优先隔离音频输出。文件哈希、连续解码、视频显示及音频正确输出仍需实际结果。
+已核对 Qt 5.12.8 上游 qgstreamerplayersession.cpp：读取 QT_GSTREAMER_PLAYBIN_AUDIOSINK 并以该 factory 创建 audio sink。
+参考：https://raw.githubusercontent.com/qt/qtmultimedia/v5.12.8/src/gsttools/qgstreamerplayersession.cpp
+GStreamer fakesink 吞掉数据，不输出声音；仅用于临时诊断，不作为真实音频或音量测试通过。
+参考：https://gstreamer.freedesktop.org/documentation/coreelements/fakesink.html
+拟采用单次启动环境变量做无声对照，不修改业务源码或系统音频配置；尚待用户执行。
