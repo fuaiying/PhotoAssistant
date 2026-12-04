@@ -1,0 +1,86 @@
+成员 B 相册与轮播模块阶段报告
+日期：2026-12-04
+状态：桌面独立 Demo 已按团队仓库骨架移植完成，编译通过、3 张素材加载与全屏显示已截图验证。
+       上传/删除/坏图识别功能从先前独立 Demo 移植，其自动化验证在独立 Demo 上完成。
+       板端实测、真实触摸、主窗口集成、轮播录屏仍待补。本次是阶段性结果。
+
+1. 模块范围与接口
+成员 B 负责相册页、图片模型与独立 Demo。
+使用 Qt 5 兼容 API、Qt Widgets、C++11 和既有 qmake/pri 结构。
+沿用 BasePage 的 onPageEnter()/onPageLeave()/applySettings(const AppSettings&)，
+轮播间隔从 AppSettings::slideIntervalMs 读取，资源目录统一用 ResourcePaths 解析。
+没有修改 common 公共接口（basepage/appsettings/resourcepaths/pageid），
+没有修改 A 的主窗口或 C/D 模块；只改 src/gallery/* 与 tests/harness/gallery_demo.cpp。
+GalleryModel 不 emit navigationRequested，不引用任何其他业务页面。
+
+2. 当前文件
+src/gallery/gallerymodel.h / gallerymodel.cpp：
+    扫描素材目录、QImageReader::read() 真解码识别坏图、当前索引回绕、
+    上传落盘（自动改名防覆盖）、删除物理文件并同步 sources.txt 登记行。
+src/gallery/gallerypage.h / gallerypage.cpp：
+    图片显示、上一张/下一张、自动轮播开关、5/10/自定义(1-60)秒间隔、
+    上传图片（多选+坏图自动识别拒收+弹窗）、删除当前图片（确认框）、
+    全屏显示入口、重新加载；onPageLeave() 必停 timer。
+src/gallery/fullscreenview.h / fullscreenview.cpp：
+    无边框全屏查看器，与主页面共享同一个 GalleryModel，翻页状态天然同步；
+    Esc / 双击 / 退出按钮三种退出方式，左右方向键切换。
+src/gallery/gallery.pri：登记上述三个类，独立 Demo 与主工程共用同一份源码。
+tests/harness/gallery_demo.cpp：装配 GalleryPage 并调用 onPageEnter() 模拟进入页面。
+
+3. 实现方式
+目录解析：ResourcePaths::assetsRoot()/photos，命令行 --assets-dir 可覆盖，
+    业务源码不写死任何开发机绝对路径。
+坏图处理：QImageReader::canRead() 之后仍调用 read() 真解码一次——伪装成 png 的
+    损坏文件仅靠 canRead() 看文件头会漏判；read() 返回 null 即 emit loadFailed，
+    由 UI 弹窗提示并跳过，绝不加入列表、绝不闪退。
+上传：QFileDialog 多选 -> 逐个 QImageReader 真解码校验 -> 坏图弹窗拒收 ->
+    QFile::copy 到素材目录（upload_时间戳_序号 防覆盖）-> 追加 sources.txt 登记 ->
+    刷新并跳到第一张新图。失败项在汇总弹窗列出，不静默吞掉。
+删除：确认框防误删 -> QFile::remove -> 按“文件名 + 空格竖线”精确匹配移除
+    sources.txt 登记行 -> 刷新；删空显示空状态，不崩溃。
+轮播间隔：5 秒 / 10 秒 / 自定义 spinbox(1-60)，切换时 setInterval 立即生效；
+    正在轮播时调用 start() 按新间隔重新计时；状态栏实时显示当前间隔。
+全屏：共享 GalleryModel，全屏翻页与主页面同步，无需第二套数据源。
+
+4. 桌面阶段验证与证据范围
+环境：Windows，Qt 5.14.2，MinGW 7.3 64-bit，qmake 影子构建（产物不在仓库内）。
+分支：feature-gallery。
+编译：gallery_demo.pro 经 qmake + mingw32-make 编译链接，零错误零警告。
+启动：以 --assets-dir 指向仓库 assets 目录启动，窗口标题“相册模块独立测试 (B)”，
+    状态栏显示 1 / 3 - photo_01.jpg，确认 3 张素材识别加载。
+    证据：evidence/Gallery/B_Gallery_Load3Photos_20261204_01.png
+全屏：程序内模拟点击“全屏显示”，抓取全屏窗口，显示等比放大的图片、
+    底部提示“← → 切换图片 Esc / 双击退出”与“退出全屏”按钮。
+    证据：evidence/Gallery/B_Gallery_FullScreen_20261204_01.png
+先前独立 Demo（PhotoAssistant_B，非本仓库骨架）的自动化测试补充验证：
+    - 上传：模拟选文件后成功复制并登记来源；
+    - 删除：测试图被删、登记行被移除、原有 3 张未受影响；
+    - 坏图：损坏样本被拒收（0 个加入）、来源表未污染、程序未崩溃；
+    - QPixmap 对损坏样本 isNull() 为 true。
+    这些结论来自独立 Demo，移植到仓库骨架后未重跑同名自动化脚本，属于已知验证边界。
+完整记录见 tests/records/B_gallery.tsv 与 evidence/Gallery/B_Gallery_evidence_index.tsv。
+
+5. 实际问题及处理经过
+问题 1（接口对齐）：工作区最初是独立的 GalleryWidget 自包含实现，与仓库骨架的
+    BasePage/GalleryModel/ResourcePaths 约定不一致。直接提交会形成“两套实现”，
+    违反独立 Demo 复用 src/gallery/gallery.pri 的要求。处理：把功能按骨架接口重写进
+    GalleryPage/GalleryModel/FullScreenView，不碰公共头文件与主工程。
+问题 2（timer 不换图）：骨架里 timer 的 timeout 接到 showNext()，而 showNext() 只显示
+    当前图、不推进索引，导致自动轮播原地不动。处理：timeout 改接 GalleryModel::next()，
+    currentIndexChanged 再触发 showNext() 显示新图。
+问题 3（坏图漏判）：QImageReader::canRead() 只看文件头，伪装成 PNG 的垃圾文件会被判为
+    可读。处理：追加 read() 真解码判断，isNull 即拒收。
+问题 4（离页仍在轮播）：BasePage 约定离页必须停 timer，否则切到 C 的视频页后相册还在
+    空转。处理：onPageLeave() 中 stop()，并在 applySettings(autoPlay=false) 时停表。
+问题 5（全屏双份数据源）：全屏若自带图片列表会与主页面不同步。处理：全屏视图接收
+    GalleryModel 指针，翻页走同一模型的 currentIndexChanged 信号。
+上述均为本次开发中真实遇到并处理的问题。
+
+6. 未完成 / 待补
+- 板端（RK3288）实测：分辨率、投屏、触摸环境未跑，无真机证据。
+- 真实触摸：未做，板端无物理触摸屏时用鼠标模拟，尚未取证。
+- 主窗口集成：A 的 QStackedWidget 尚未把 GalleryPage 接入，需 A 合并后验证切页。
+- 轮播录屏：三项必备证据中的自动轮播视频尚未采集。
+- 坏图弹窗截图：加分项截图尚未采集（损坏样本已备 testdata/broken/）。
+- 第三张素材是算法实验控制台截图，内容上与“相册”不搭，答辩时建议准备说明或替换。
+本报告为阶段性结果，不声称覆盖上述未完成项。

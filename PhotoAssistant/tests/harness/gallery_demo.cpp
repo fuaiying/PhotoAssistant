@@ -18,7 +18,10 @@ int main(int argc, char *argv[])
 
     GalleryPage page;
     page.setWindowTitle(QStringLiteral("相册模块独立测试 (B)"));
-    page.resize(640, 480);
+    page.resize(720, 620);
+    // 独立 Demo 没有主窗口代为调用生命周期钩子，这里手动模拟"进入相册页"。
+    // 正式主窗口中由 A 在 QStackedWidget 切页时调用，本行不会被执行。
+    page.onPageEnter();
     page.show();
 
     return app.exec();

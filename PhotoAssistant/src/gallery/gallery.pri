@@ -4,8 +4,10 @@ INCLUDEPATH += $$PWD
 
 HEADERS += \
     $$PWD/gallerypage.h \
-    $$PWD/gallerymodel.h
+    $$PWD/gallerymodel.h \
+    $$PWD/fullscreenview.h
 
 SOURCES += \
     $$PWD/gallerypage.cpp \
-    $$PWD/gallerymodel.cpp
+    $$PWD/gallerymodel.cpp \
+    $$PWD/fullscreenview.cpp
