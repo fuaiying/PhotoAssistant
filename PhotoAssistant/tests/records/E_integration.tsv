@@ -1,0 +1,11 @@
+﻿编号	模块	操作步骤	预期结果	实测结果	证据编号	日期	复测结论	备注
+INT-01	平台	运行 scripts/board_probe.sh	生成 management/audit/board_probe.log，含OS/Qt/g++/图形会话信息	待实测	E_Board_ProbeLog_YYYYMMDD_01		待复测	M0
+INT-02	平台	构建并运行 tools/qt_smoke	程序正常启动，终端输出 [SMOKE] 环境信息	待实测	E_Board_QtSmokeBuild_YYYYMMDD_01		待复测	M0
+INT-03	平台	投屏后鼠标点击冒烟程序按钮	终端打印按钮点击日志，UI 计数+1	待实测	E_Board_QtSmokeClick_YYYYMMDD_01		待复测	M0 生死线：无物理触摸屏靠此验证
+INT-04	平台	冒烟程序加载 assets/photos 图片	图片正常显示；无图时 UI 提示不闪退	待实测	E_Smoke_ImageLoad_YYYYMMDD_01		待复测	M0
+INT-05	平台	冒烟程序播放 assets/videos 视频	视频播放；坏视频仅报错不崩溃	待实测	E_Smoke_VideoPlay_YYYYMMDD_01		待复测	M0
+INT-06	集成	主程序 PhotoAssistant 构建启动	主窗口显示，主页时间走动	待实测	E_Integration_MainLaunch_YYYYMMDD_01		待复测	M2/M3
+INT-07	集成	相册模块（B）独立 demo 板端运行	轮播正常；损坏图片弹窗提示	待实测	（B 提供证据）		待复测	M3 联调
+INT-08	集成	视频模块（C）独立 demo 板端运行	播放/暂停/停止；坏视频可恢复	待实测	（C 提供证据）		待复测	M3 联调
+INT-09	集成	设置模块（D）独立 demo 板端运行	非法参数被拦截；.ini 正确生成	待实测	（D 提供证据）		待复测	M3 联调
+INT-10	发布	按 release/README.txt 在干净目录复现	构建运行成功	待实测	E_Release_Reproduce_YYYYMMDD_01		待复测	M4
