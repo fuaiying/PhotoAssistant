@@ -1,0 +1,30 @@
+部署和维护计划（E 维护，M4 定稿）
+================================================
+状态：骨架版，待实板部署验证后补全真实内容。
+
+1. 版本管理
+   - 主仓库：https://github.com/fuaiying/PhotoAssistant
+   - 发布基线：待 M4 确定提交号
+   - 分支策略：feature-* 开发，A 合并主分支
+
+2. 运行依赖（板端）
+   - OS：待预检确认（见 management/audit/board_probe.log）
+   - Qt：待确认版本（需含 Widgets / Multimedia / MultimediaWidgets）
+   - 编译：g++ + make + qmake（或交叉编译工具链，待定）
+   - 多媒体：GStreamer 插件（playbin/avdec_h264/decodebin，缺则视频异常）
+
+3. 配置文件与恢复
+   - 配置由 SettingsService 管理 .ini（位置：用户可写目录，不硬编码）
+   - 恢复方法：删除对应 .ini 即可回到默认配置
+   - 非法配置值：程序拦截并保留原值（D 模块保证）
+
+4. 素材替换
+   - 图片：assets/photos/   替换后无需重编译（ResourcePaths 动态定位）
+   - 视频：assets/videos/   同上；注意 RK3288 可解码格式
+   - 壁纸：assets/wallpapers/
+   - 来源合规：每个素材目录必须有 sources.txt 注明来源
+
+5. 已知问题（随实测更新）
+   - [待填] 投屏触摸延迟/精度问题
+   - [待填] 视频花屏或黑屏时的后端方案
+   - [待填] 其他实板发现

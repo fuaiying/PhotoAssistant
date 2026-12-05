@@ -1,0 +1,31 @@
+[SMOKE] ===== Qt 冒烟测试开始 =====
+[SMOKE] Qt 版本： 5.12.8 运行时： 5.12.8
+[SMOKE] 启动参数： "./qt_smoke"
+[SMOKE] 资源根目录： "/home/cdut/photoAssistant/1/PhotoAssistant/assets"
+[SMOKE] 图片加载成功： "/home/cdut/photoAssistant/1/PhotoAssistant/assets/photos/photo01.bmp"
+libEGL warning: DRI2: failed to authenticate
+[SMOKE] 视频开始播放： "/home/cdut/photoAssistant/1/PhotoAssistant/assets/videos/demo.mp4"
+qt.qpa.xcb: QXcbConnection: XCB error: 148 (Unknown), sequence: 184, resource id: 0, major code: 140 (Unknown), minor code: 20
+mpp[2867]: mpp_rt: NOT found ion allocator
+mpp[2867]: mpp_rt: found drm allocator
+mpp[2867]: mpp_info: mpp version: a748e54e author: aaron.sun     2021-06-25 [drm]: Fix drm handle issue
+mpp[2867]: vcodec_service: open vcodec_service /dev/vpu-service failed
+mpp[2867]: hal_h264d_api: mpp_dev_init failed ret: -1
+mpp[2867]: mpp_hal: mpp_hal_init hal h264d_rkdec init failed ret -1
+mpp[2867]: mpp_hal: mpp_hal_init could not found coding type 7
+mpp[2867]: mpp_dec: mpp_dec_init could not init hal
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp_time: mpp_clock_put invalid clock (nil)
+mpp[2867]: mpp: error found on mpp initialization
+"[SMOKE] 按钮点击成功，第 1 次（鼠标经投屏或真触摸均可触发）"
+QWidget::paintEngine: Should no longer be called
+QWidget::paintEngine: Should no longer be called

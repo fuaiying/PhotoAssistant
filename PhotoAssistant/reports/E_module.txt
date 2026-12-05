@@ -1,0 +1,83 @@
+模块说明与个人贡献 —— E（平台、构建部署与集成测试）
+================================================
+姓名：待填写        复核人：C        状态：模板，随阶段推进持续填写
+
+一、关键代码与接口
+1. src/common/resourcepaths.h / .cpp（E01/E02）
+   - 接口：initialize(args) / assetsRoot() / assetFilePath(key) / qrc(key) / lastError()
+   - 三级定位：--assets-dir 参数 → 环境变量 PHOTOASSISTANT_ASSETS → 程序目录同级 assets
+   - 设计要点：全工程零绝对路径；失败返回空串+lastError，调用方弹窗不闪退
+   - 我的验证与补强：[待填：开发机单测结论、板端验证结论]
+
+2. scripts/board_probe.sh（E05）——板端只读预检，产出 management/audit/board_probe.log
+3. scripts/build_board.sh（E06）——普通用户 build-board 构建并行 2 任务
+4. scripts/run_board.sh（E07）——检查二进制与 assets 后启动，保留用户 DISPLAY
+5. tools/qt_smoke（E09/E10）——冒烟程序：按钮/触摸事件/图片/视频/资源路径全验证
+
+二、构建步骤（板端，路线 B：板端本地编译）
+环境：RK3288 板载系统，Qt 5.12.8（/usr/lib/arm-linux-gnueabihf），gcc 9，ARM 架构。
+通过 ADB + VNC 投屏登录板子系统，所有命令在板子上以普通用户 cdut 执行。
+
+1) 传源码到板子（用调试工具文件传输，路径用纯英文，避免中文路径问题）：
+   目标目录 /home/cdut/photoAssistant/1/PhotoAssistant/
+2) 修时间戳（Windows 传文件到板子会有系统时钟差，不修会导致 make 反复重跑 qmake）：
+   cd /home/cdut/photoAssistant/1/PhotoAssistant
+   find . -type f -exec touch {} \;
+3) 构建主工程（源码树保持干净，构建产物单独放 build-board）：
+   mkdir -p build-board && cd build-board
+   qmake ../PhotoAssistant.pro
+   make -j2          # ARM 性能弱，并行 2 任务
+   → 产物 build-board/PhotoAssistant（约 1.7MB）
+4) 构建冒烟程序（同样单独构建目录）：
+   mkdir -p build-smoke && cd build-smoke
+   qmake ../tools/qt_smoke/qt_smoke.pro
+   make -j2
+   → 产物 build-smoke/qt_smoke
+5) 运行：
+   echo $DISPLAY     # 确认图形会话非空（投屏/Qt 启动依赖）
+   ./PhotoAssistant  # 主程序
+   ./qt_smoke        # 冒烟程序，输出以 [SMOKE] 为前缀便于取证
+
+注：正式取证时用 2>&1 | tee ../management/audit/xxx.log 保存完整 qmake/make 与运行日志。
+
+三、测试情况
+1. 板端主工程运行验证（已通过）：主窗口正常显示、主页时间走动、相册读取 4 张 bmp、
+   视频 demo.mp4 可播放、壁纸可切换。五项基础功能在板端全部跑通。
+2. M0 冒烟测试（首交付，已通过）——证据 E_Board_QtSmokeClick_20261202_01.png：
+   投屏后用鼠标点击冒烟程序按钮，终端打出两行 [SMOKE] 按钮点击成功，
+   窗口显示"按钮已响应 2 次 ✓"；图片加载、视频画面均正常。
+   → 证明"电脑鼠标点击投屏画面可触发板端 Qt 事件"这一生死线验证通过，全组可开工。
+3. 完整集成测试记录见 tests/records/E_integration.tsv（M3 逐项填写操作/预期/实测/证据编号）。
+
+四、跨平台方案调研（组长新增的"交叉编译器"任务）
+调研两条"x86 电脑代码 → ARM 板子可运行程序"的路线：
+- 路线①交叉编译：在 x86 电脑上装 ARM 交叉工具链 + ARM 版 Qt 5.12.8，版本须与板端对齐；
+  本机 Qt 5.8 与板端 5.12.8 不一致，额外工作量大，弃用。
+- 路线②板端本地编译（选用）：经实测板子系统自带 Qt 5.12.8 与 gcc 9，
+  通过 ADB 传源码到板子，在板子上直接 qmake/make。版本天然匹配、无需配工具链，更稳。
+证据：qmake -v 输出 "Using Qt version 5.12.8 in /usr/lib/arm-linux-gnueabihf"
+（armhf 路径证明命令跑在板子上而非 x86 虚拟机）、VHCF 工具诊断通过截图。
+
+五、踩坑记录（真实问题与解决）
+1. 中文路径输入失败：手打"嵌入式大三实验"时输入法未生效，终端收到 ??????，cd 失败。
+   → 把工程目录重命名为纯英文 /home/cdut/photoAssistant/。
+2. 目录无写权限：传上去的目录属 root，mkdir build-board 报 Permission denied。
+   → sudo chown -R cdut:cdut 改归属，恢复"普通用户可构建"（仍遵守不用 sudo 编译的规范）。
+3. 时间戳在未来：Windows 传文件到板子，系统时钟差约 14 天，make 反复重跑 qmake 陷入死循环。
+   → find . -type f -exec touch {} \; 刷新时间戳后正常编译。
+4. 冒烟程序编译报错 'AA_AcceptTouchEvents' is not a member of Qt：
+   误把 QWidget 属性写成 QApplication 属性。改为 SmokeWindow 构造函数中
+   setAttribute(Qt::WA_AcceptTouchEvents, true)，删去 main() 中错误调用，编译通过。
+
+六、已知问题
+1. resources.qrc 为空（组长后续版本已补），当前 qmake 仅提示 "RCC: No resources" 警告，不影响编译。
+2. 板端 Rockchip MPP 硬件视频解码初始化失败：终端持续打印
+   /dev/vpu-service 打开失败、无 ion allocator、h264d rkdec 失败、mpp_clock_put invalid clock。
+   视频经 GStreamer 软解回退仍可播放（功能算过），但硬解路径不可用、日志刷屏——已截图留证并通知 C 排查。
+3. 触摸屏周六到手，真触摸事件通路已在冒烟程序预留（TouchBegin/End 日志），到手后补验
+   必做第 8 项"仅用触摸完成模块切换"。
+
+七、来源声明
+- resourcepaths 模板基于组长 A 的初始代码验证与补强，改造点：无（组长已强化多候选探测，本人做板端三级定位实测验证）。
+- 冒烟程序为本人编写，参考 Qt 官方 QMediaPlayer 示例。
+- 各脚本（board_probe/build_board/run_board/package_release）为本人编写。
